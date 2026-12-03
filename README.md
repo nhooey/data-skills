@@ -2,7 +2,7 @@
 
 A Nix flake for [Agent Skills](https://www.anthropic.com/engineering/agent-skills) about handling data honestly: figures that come from queries, comparisons that are measured, ad-hoc questions answered in DuckDB, and prices that carry a source and a date. It also has a dev shell that installs a curated skill-authoring toolkit at project scope.
 
-Skills are built and installed with [`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake).
+Skills are built and installed with [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
 ## The skills
 
@@ -31,11 +31,11 @@ nix run github:nhooey/data-skills#preview   -- --scope=personal
 nix run github:nhooey/data-skills#uninstall -- --scope=personal
 ```
 
-`--scope` is required on every invocation; see the [`agent-skill-flake` install-scope docs](https://github.com/nhooey/agent-skill-flake#install-scope) for the resolver semantics.
+`--scope` is required on every invocation; see the [`agent-skills-nix` install-scope docs](https://github.com/nhooey/agent-skills-nix#install-scope) for the resolver semantics.
 
 ## Dev shell
 
-`nix develop` installs the skills used to work on this repo, at project scope, into `<repo-root>/.agents/skills/`, with `.claude/skills` a symlink to it. The set comes from the `skills-devshell/` sub-flake: skillspkgs' [`skill-collections`](https://github.com/nhooey/skillspkgs/blob/master/sources/combinations/families.nix) combination, the one shared by every skill collection, with no additions. The set is converged on shell entry: missing skills are installed, changed ones updated, and renamed or dropped ones swept.
+`nix develop` installs the skills used to work on this repo, at project scope, into `<repo-root>/.agents/skills/`, with `.claude/skills` a symlink to it. The set comes from the `skills-devshell/` sub-flake: agent-skills-nixpkgs' [`skill-collections`](https://github.com/nhooey/agent-skills-nixpkgs/blob/master/sources/combinations/families.nix) combination, the one shared by every skill collection, with no additions. The set is converged on shell entry: missing skills are installed, changed ones updated, and renamed or dropped ones swept.
 
 The shell's commands:
 

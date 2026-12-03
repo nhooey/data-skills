@@ -1,15 +1,6 @@
 ---
 name: data-hygiene-figures-from-queries
-description: |
-  Every count, sum, rate or percentage you state comes from a command run
-  on the data just now, which the reply names or shows, along with when
-  the data is from. Never from memory, a skim of output, or counting lines
-  that look alike. Covers counting the field that means what you claim (a
-  run that finished is not a run that succeeded), recounting after the
-  data changes, and saying "about" only for an estimate you call an
-  estimate. Use whenever a reply, report, commit message, PR or status
-  update states how many, how much or what share: results of a batch of
-  jobs, test or CI outcomes, rows, files, errors, users.
+description: "Every count, sum, rate or percentage you state comes from a command run on the data just now, which the reply names or shows, along with when the data is from. Never from memory, a skim of output, or counting lines that look alike. Covers counting the field that means what you claim (a run that finished is not a run that succeeded), recounting after the data changes, and saying \"about\" only for an estimate you call an estimate. Use whenever a reply, report, commit message, PR or status update states how many, how much or what share: results of a batch of jobs, test or CI outcomes, rows, files, errors, users."
 ---
 
 # data-hygiene-figures-from-queries
