@@ -1,16 +1,6 @@
 ---
 name: data-hygiene-measure-before-concluding
-description: |
-  Before saying one option is faster, smaller or cheaper, measure both the
-  same way: a warm-up run discarded, several runs of each (say how many),
-  the median and a spread (IQR or min–max), on the same machine in the
-  same conditions, with what was held constant named and the difference
-  compared with the spread. A difference inside the noise is reported as
-  no difference; one run is an anecdote. Covers benchmarks, trials of a
-  setting or flag, build and test timings, and projections from a few data
-  points (say how many points and how far they extrapolate). Use whenever
-  about to claim a speed-up, a regression, a size or cost saving, or a
-  trend.
+description: "Before saying one option is faster, smaller or cheaper, measure both the same way: a warm-up run discarded, several runs of each (say how many), the median and a spread (IQR or min–max), on the same machine in the same conditions, with what was held constant named and the difference compared with the spread. A difference inside the noise is reported as no difference; one run is an anecdote. Covers benchmarks, trials of a setting or flag, build and test timings, and projections from a few data points (say how many points and how far they extrapolate). Use whenever about to claim a speed-up, a regression, a size or cost saving, or a trend."
 ---
 
 # data-hygiene-measure-before-concluding

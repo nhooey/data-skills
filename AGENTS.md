@@ -1,7 +1,7 @@
 # data-skills
 
 Agent skills for working with data, packaged as a Nix flake with
-[`agent-skill-flake`](https://github.com/nhooey/agent-skill-flake). Each
+[`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix). Each
 skill is a directory under `skills/` holding its `SKILL.md`, and the
 flake builds every one it finds there:
 

@@ -5,20 +5,20 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     systems.url = "github:nix-systems/default";
 
-    # `agent-skill-flake` is the builder library, not a skill — it provides
+    # `agent-skills-nix` is the builder library, not a skill — it provides
     # `mkDevshellSkillsFlake`.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # skillspkgs' per-family skill combinations, surfaced through their own
+    # agent-skills-nixpkgs' per-family skill combinations, surfaced through their own
     # subdir flake so a combination stays re-composable as a source.
-    skillspkgs-combinations = {
-      url = "github:nhooey/skillspkgs?dir=sources/combinations";
+    agent-skills-nixpkgs-combinations = {
+      url = "github:nhooey/agent-skills-nixpkgs?dir=sources/combinations";
       inputs = {
         nixpkgs.follows = "nixpkgs";
-        agent-skill-flake.follows = "agent-skill-flake";
+        agent-skill-flake.follows = "agent-skills-nix";
       };
     };
   };
@@ -26,11 +26,11 @@
   outputs =
     {
       nixpkgs,
-      agent-skill-flake,
-      skillspkgs-combinations,
+      agent-skills-nix,
+      agent-skills-nixpkgs-combinations,
       ...
     }@inputs:
-    agent-skill-flake.lib.mkDevshellSkillsFlake {
+    agent-skills-nix.lib.mkDevshellSkillsFlake {
       inherit nixpkgs;
       systems = import inputs.systems;
       name = "data-skills-devshell";
@@ -39,7 +39,7 @@
       sources = [
         # The skill-collections family's combination, the one skill source:
         # data-skills uses no language or tool the rest of its family doesn't.
-        { source = skillspkgs-combinations.combinations.skill-collections; }
+        { source = agent-skills-nixpkgs-combinations.combinations.skill-collections; }
       ];
     };
 }

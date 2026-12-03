@@ -1,14 +1,6 @@
 ---
 name: data-workflow-query-with-duckdb
-description: |
-  Answer an ad-hoc question about CSV, JSON, NDJSON or Parquet files with
-  one DuckDB SQL query (`duckdb -c "…"` or a `.sql` file), not a throwaway
-  Python script; `jq` stays fine for one field of one JSON document. Show
-  the query with its answer. A query run twice becomes a named command in
-  the project. Where the project uses Nix, DuckDB comes from the dev
-  shell, never a global install. Use when about to count, filter, group,
-  join or summarise data in files: logs, run summaries, exports, test
-  results, CSV reports.
+description: "Answer an ad-hoc question about CSV, JSON, NDJSON or Parquet files with one DuckDB SQL query (`duckdb -c \"…\"` or a `.sql` file), not a throwaway Python script; `jq` stays fine for one field of one JSON document. Show the query with its answer. A query run twice becomes a named command in the project. Where the project uses Nix, DuckDB comes from the dev shell, never a global install. Use when about to count, filter, group, join or summarise data in files: logs, run summaries, exports, test results, CSV reports."
 ---
 
 # data-workflow-query-with-duckdb

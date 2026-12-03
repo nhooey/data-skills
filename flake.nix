@@ -1,5 +1,5 @@
 {
-  description = "data-skills: Agent skills for handling data honestly (figures from queries, measuring before concluding, DuckDB for ad-hoc queries, dated and sourced prices) as a Nix flake, plus a dev shell that installs the skillspkgs authoring tooling at project scope.";
+  description = "data-skills: Agent skills for handling data honestly (figures from queries, measuring before concluding, DuckDB for ad-hoc queries, dated and sourced prices) as a Nix flake, plus a dev shell that installs the agent-skills-nixpkgs authoring tooling at project scope.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -12,13 +12,13 @@
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # `agent-skill-flake` is the builder library, not a skill — it turns skill
+    # `agent-skills-nix` is the builder library, not a skill — it turns skill
     # directories into installable flakes and aggregates them, and exports the
     # `flakeModules.devshellSkills` flake-parts module that wires the dev-shell
     # skill set in below. That module bundles numtide/devshell, so this flake
     # needs no `devshell` input of its own.
-    agent-skill-flake = {
-      url = "github:nhooey/agent-skill-flake";
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -27,13 +27,13 @@
     inputs@{
       nixpkgs,
       flake-parts,
-      agent-skill-flake,
+      agent-skills-nix,
       ...
     }:
     let
       # The skills this repo outputs: every skill under ./skills built into
       # per-skill packages plus the base install/preview apps.
-      base = agent-skill-flake.lib.mkAllSkillsFlake {
+      base = agent-skills-nix.lib.mkAllSkillsFlake {
         inherit nixpkgs;
         source = {
           owner = "nhooey";
@@ -55,14 +55,14 @@
         # (motd, install-skills startup that reconciles the runtime
         # `skills-devshell/` sub-flake, the ci/dev/maintenance command trio, and
         # the reap-skills/update-skills-devshell pair). Configured via the
-        # `agent-skill-flake.devshellSkills` options block below.
-        inputs.agent-skill-flake.flakeModules.devshellSkills
+        # `agent-skills-nix.devshellSkills` options block below.
+        inputs.agent-skills-nix.flakeModules.devshellSkills
         inputs.treefmt-nix.flakeModule
       ];
 
       # With no `motd` set, the module builds the banner
       # "🚀 Entering data-skills dev shell …" from `name`.
-      agent-skill-flake.devshellSkills.name = "data-skills";
+      agent-skills-nix.devshellSkills.name = "data-skills";
 
       perSystem =
         { system, pkgs, ... }:

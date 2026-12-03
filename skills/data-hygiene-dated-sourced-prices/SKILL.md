@@ -1,14 +1,6 @@
 ---
 name: data-hygiene-dated-sourced-prices
-description: |
-  Each price, spec or availability in a buying catalogue, product
-  comparison or shopping list carries its source link, its currency as an
-  ISO 4217 code, and the date it was read; a converted price also shows
-  the exchange rate and that rate's date. An entry older than the
-  catalogue's own refresh period, or 30 days by default, is marked stale,
-  not silently kept. Never invent a price or spec to fill a cell. Use when
-  writing or updating a buyer's guide, a product or plan comparison, a
-  shopping list, a quote or any table of prices, specs or stock.
+description: "Each price, spec or availability in a buying catalogue, product comparison or shopping list carries its source link, its currency as an ISO 4217 code, and the date it was read; a converted price also shows the exchange rate and that rate's date. An entry older than the catalogue's own refresh period, or 30 days by default, is marked stale, not silently kept. Never invent a price or spec to fill a cell. Use when writing or updating a buyer's guide, a product or plan comparison, a shopping list, a quote or any table of prices, specs or stock."
 ---
 
 # data-hygiene-dated-sourced-prices
