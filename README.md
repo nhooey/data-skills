@@ -13,7 +13,7 @@ Skills are built and installed with [`agent-skills-nix`](https://github.com/nhoo
 | [`data-workflow-query-with-duckdb`](skills/data-workflow-query-with-duckdb/SKILL.md)                 | Answer ad-hoc questions about CSV, JSON, NDJSON or Parquet files with one DuckDB query, shown with its answer.         |
 | [`data-hygiene-dated-sourced-prices`](skills/data-hygiene-dated-sourced-prices/SKILL.md)             | Each price, spec or availability carries its source link, ISO currency code and date read; stale entries are marked.   |
 
-Comparison tables are covered by [`writing-hygiene-tables-for-comparison`](https://github.com/nhooey/writing-skills), for when and what to compare, and [`markdown-hygiene-lists-headings-tables`](https://github.com/nhooey/document-skills), for the table's layout.
+Comparison tables are covered by [`writing-hygiene-information-shape`](https://github.com/nhooey/writing-skills), for when and what to compare, and [`markdown-hygiene-syntax`](https://github.com/nhooey/document-skills), for the table's layout.
 
 Package outputs: `agent-skills-nhooey-data-all`, the aggregate of every skill, and `agent-skill-nhooey-<skill>` for each skill above.
 

@@ -40,5 +40,5 @@ without asking. If it isn't in your listing, tell the user which skill is
 missing and ask whether to install it from the same collection this skill
 came from; don't apply it from memory.
 
-- `writing-hygiene-tables-for-comparison`: shaping the comparison as a table, with every cell filled and none invented.
+- `writing-hygiene-information-shape`: shaping the comparison as a table, with every cell filled and none invented.
 - `data-hygiene-figures-from-queries`: figures computed from the catalogue (totals, averages) come from a command on it.
