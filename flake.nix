@@ -41,8 +41,8 @@
         skillsDir = ./skills;
         packagePrefix = "agent-skill-";
         # Each skill dir carries the `data-` topic prefix
-        # (e.g. `data-hygiene-figures-from-queries`), so per-skill keys read
-        # `agent-skill-nhooey-data-<name>`. The aggregate key derives from the
+        # (e.g. `data-hygiene`), so per-skill keys read
+        # `agent-skill-nhooey-<skill>`. The aggregate key derives from the
         # owner namespace alone, so name it explicitly to match the sibling
         # repos' `agent-skills-nhooey-<topic>-all` convention.
         name = "agent-skills-nhooey-data-all";
