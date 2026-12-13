@@ -1,35 +1,37 @@
 {
-  description = "data-skills: Agent skills for handling data honestly (figures from queries, measuring before concluding, DuckDB for ad-hoc queries, dated and sourced prices) as a Nix flake, plus a dev shell that installs the agent-skills-nixpkgs authoring tooling at project scope.";
+  description = "data-skills: Agent skills for handling data honestly (figures from queries, measuring before concluding, DuckDB for ad-hoc queries, dated and sourced prices) as a Nix flake.";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    systems.url = "github:nix-systems/default";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
+    };
+    systems.url = "github:nix-systems/default";
+
+    # `agent-skills-nix` is the builder library, not a skill — it turns skill
+    # directories into installable flakes and aggregates them.
+    agent-skills-nix = {
+      url = "github:nhooey/agent-skills-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    devshell = {
+      url = "github:numtide/devshell";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # `agent-skills-nix` is the builder library, not a skill — it turns skill
-    # directories into installable flakes and aggregates them, and exports the
-    # `flakeModules.devshellSkills` flake-parts module that wires the dev-shell
-    # skill set in below. That module bundles numtide/devshell, so this flake
-    # needs no `devshell` input of its own.
-    agent-skills-nix = {
-      url = "github:nhooey/agent-skills-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs =
-    inputs@{
+    {
       nixpkgs,
       flake-parts,
       agent-skills-nix,
       ...
-    }:
+    }@inputs:
     let
       # The skills this repo outputs: every skill under ./skills built into
       # per-skill packages plus the base install/preview apps.
@@ -51,18 +53,9 @@
     flake-parts.lib.mkFlake { inherit inputs; } {
       systems = import inputs.systems;
       imports = [
-        # Bundles numtide/devshell + the whole dev-shell skills convention
-        # (motd, install-skills startup that reconciles the runtime
-        # `skills-devshell/` sub-flake, the ci/dev/maintenance command trio, and
-        # the reap-skills/update-skills-devshell pair). Configured via the
-        # `agent-skills-nix.devshellSkills` options block below.
-        inputs.agent-skills-nix.flakeModules.devshellSkills
+        inputs.devshell.flakeModule
         inputs.treefmt-nix.flakeModule
       ];
-
-      # With no `motd` set, the module builds the banner
-      # "🚀 Entering data-skills dev shell …" from `name`.
-      agent-skills-nix.devshellSkills.name = "data-skills";
 
       perSystem =
         { system, pkgs, ... }:
@@ -110,18 +103,44 @@
                 '';
           };
 
-          # The devshellSkills module (imported above) supplies this devShell's
-          # name, motd, the install-skills startup, the ci/dev/maintenance
-          # command trio, and the skills commands. data-skills adds its own
-          # tool, skills-dev.
-          devshells.default.commands = [
-            {
-              category = "dev";
-              name = "skills-dev";
-              help = "build: build skills; lint: check SKILL.md frontmatter; test: run the bats tests";
-              package = skills-dev;
-            }
-          ];
+          devshells.default = {
+            name = "data-skills";
+            motd = ''
+
+              🚀 Entering data-skills dev shell — run `menu` for commands
+            '';
+            commands = [
+              # ci
+              {
+                category = "ci";
+                name = "check";
+                help = "Run nix flake check";
+                command = "nix flake check";
+              }
+
+              # dev
+              {
+                category = "dev";
+                name = "fmt";
+                help = "Format the tree with treefmt";
+                command = "nix fmt";
+              }
+              {
+                category = "dev";
+                name = "skills-dev";
+                help = "build: build skills; lint: check SKILL.md frontmatter; test: run the bats tests";
+                package = skills-dev;
+              }
+
+              # maintenance
+              {
+                category = "maintenance";
+                name = "update-flake";
+                help = "Update flake.lock";
+                command = "nix flake update";
+              }
+            ];
+          };
 
           treefmt = {
             projectRootFile = "flake.nix";
