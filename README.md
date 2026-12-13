@@ -1,7 +1,6 @@
 # data-skills
 
 A Nix flake for [Agent Skills](https://www.anthropic.com/engineering/agent-skills) about handling data honestly: figures that come from queries, comparisons that are measured, ad-hoc questions answered in DuckDB, and prices that carry a source and a date.
-It also has a dev shell that installs a curated skill-authoring toolkit at project scope.
 
 Skills are built and installed with [`agent-skills-nix`](https://github.com/nhooey/agent-skills-nix).
 
@@ -42,9 +41,8 @@ nix run github:nhooey/data-skills#uninstall -- --scope=personal
 
 ## Dev shell
 
-`nix develop` installs the skills used to work on this repo, at project scope, into `<repo-root>/.agents/skills/`, with `.claude/skills` a symlink to it.
-The set comes from the `skills-devshell/` sub-flake: agent-skills-nixpkgs' [`skill-collections`](https://github.com/nhooey/agent-skills-nixpkgs/blob/master/sources/combinations/families.nix) combination, the one shared by every skill collection, with no additions.
-The set is converged on shell entry: missing skills are installed, changed ones updated, and renamed or dropped ones swept.
+Project AI skills for working on this repo are declared in [`.agents/skills.yaml`](.agents/skills.yaml) using `agent-skills-nixpkgs`' [`skill-collections`](https://github.com/nhooey/agent-skills-nixpkgs/blob/master/sources/combinations/families.nix) family.
+Run `nix run github:nhooey/agent-skills-nix#reconcile` to sync them into `<repo-root>/.agents/skills/` (with `.claude/skills` symlinked to it).
 
 The shell's commands:
 
@@ -54,5 +52,3 @@ The shell's commands:
   `skills-dev build` builds every skill, or the ones named; `skills-dev lint` checks each `SKILL.md`'s frontmatter; `skills-dev test` runs the bats tests under `tests/`.
   `skills-dev --help` lists its commands and options.
 - `update-flake`: update `flake.lock`.
-- `update-skills-devshell`: update the `skills-devshell/` sub-flake's lock.
-- `reap-skills`: remove every skill the dev shell installed.

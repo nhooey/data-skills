@@ -11,7 +11,7 @@ Each skill is a directory under `skills/` holding its `SKILL.md`, and the flake 
 
 ## Build and test
 
-- `nix develop`: enter the dev shell, which installs the skills it uses into `.agents/skills/` from the `skills-devshell/` sub-flake.
+- `nix develop`: enter the dev shell (project AI skills are declared in `.agents/skills.yaml` and reconciled via `nix run github:nhooey/agent-skills-nix#reconcile`).
   The commands below are on its `PATH`; `menu` lists them.
 - `check`: run `nix flake check`, formatting through treefmt among the checks.
   It must pass before a change merges.
