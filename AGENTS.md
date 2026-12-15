@@ -18,4 +18,4 @@ Each skill is a directory under `skills/` holding its `SKILL.md`, and the flake 
 - `fmt`: format the tree.
 - `skills-dev`: this repository's own tool; `skills-dev --help` lists its commands.
   `skills-dev build` builds every skill, or the ones named; `skills-dev lint` checks each `SKILL.md`'s frontmatter; `skills-dev test` runs the bats tests under `tests/` on the working tree.
-- `checks/` holds the scripts `nix flake check` runs on the skills, `scripts/` the `skills-dev` tool, and `tests/` the bats tests for both, which run in the same `nix flake check`.
+- `scripts/` holds `skills-dev` and the check helpers `nix flake check` runs on the skills, and `tests/` holds the bats tests for both, which run in the same `nix flake check`.
