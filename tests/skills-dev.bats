@@ -69,13 +69,13 @@ setup() {
 @test "lint checks skills/ by default" {
   run "${tool[@]}" -n lint
   [ "$status" -eq 0 ]
-  [ "$output" = "bash $PRJ_ROOT/checks/skill-frontmatter.sh $PRJ_ROOT/skills" ]
+  [ "$output" = "bash $PRJ_ROOT/scripts/skill-frontmatter.sh $PRJ_ROOT/skills" ]
 }
 
 @test "lint checks the directory named" {
   run "${tool[@]}" -n lint other
   [ "$status" -eq 0 ]
-  [ "$output" = "bash $PRJ_ROOT/checks/skill-frontmatter.sh other" ]
+  [ "$output" = "bash $PRJ_ROOT/scripts/skill-frontmatter.sh other" ]
 }
 
 @test "lint takes at most one directory" {
@@ -86,7 +86,7 @@ setup() {
 @test "test runs tests/ on the working tree's check" {
   run "${tool[@]}" -n test
   [ "$status" -eq 0 ]
-  [ "$output" = "env SKILL_FRONTMATTER=$PRJ_ROOT/checks/skill-frontmatter.sh SKILLS_DIR=$PRJ_ROOT/skills bats $PRJ_ROOT/tests" ]
+  [ "$output" = "env SKILL_FRONTMATTER=$PRJ_ROOT/scripts/skill-frontmatter.sh SKILLS_DIR=$PRJ_ROOT/skills bats $PRJ_ROOT/tests" ]
 }
 
 @test "test runs the files named" {
@@ -96,9 +96,9 @@ setup() {
 }
 
 @test "lint runs the frontmatter check" {
-  check=${SKILL_FRONTMATTER:-$BATS_TEST_DIRNAME/../checks/skill-frontmatter.sh}
-  mkdir -p "$PRJ_ROOT/checks"
-  cp "$check" "$PRJ_ROOT/checks/skill-frontmatter.sh"
+  check=${SKILL_FRONTMATTER:-$BATS_TEST_DIRNAME/../scripts/skill-frontmatter.sh}
+  mkdir -p "$PRJ_ROOT/scripts"
+  cp "$check" "$PRJ_ROOT/scripts/skill-frontmatter.sh"
   printf -- '---\nname: data-one\ndescription: One.\n---\n' >"$PRJ_ROOT/skills/data-one/SKILL.md"
   printf -- '---\nname: wrong\ndescription: Two.\n---\n' >"$PRJ_ROOT/skills/data-two/SKILL.md"
   run "${tool[@]}" lint

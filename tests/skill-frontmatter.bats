@@ -1,11 +1,11 @@
 #!/usr/bin/env bats
-# Tests for checks/skill-frontmatter.sh. Each test builds a skills
+# Tests for scripts/skill-frontmatter.sh. Each test builds a skills
 # directory in a temporary directory and runs the check on it. Set
 # SKILL_FRONTMATTER to the script's path; it defaults to the copy in
 # this repository.
 
 setup() {
-  check=${SKILL_FRONTMATTER:-$BATS_TEST_DIRNAME/../checks/skill-frontmatter.sh}
+  check=${SKILL_FRONTMATTER:-$BATS_TEST_DIRNAME/../scripts/skill-frontmatter.sh}
   skills=$BATS_TEST_TMPDIR/skills
   mkdir -p "$skills"
 }
